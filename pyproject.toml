@@ -1,0 +1,33 @@
+[build-system]
+# Tells pip which backend engine will assemble your library
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rubics_solver"
+version = "0.1.0"
+description = "A modular puzzle solver and visualizer engine."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Your Name" }
+]
+
+# Core dependencies needed for state & basic search (keep this lightweight!)
+dependencies = []
+
+# Optional dependencies: users who only want math don't have to install heavy 3D libs
+[project.optional-dependencies]
+viz = [
+    "plotly>=5.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "black",
+    "mypy",
+]
+
+[tool.setuptools.packages.find]
+# Tells setuptools that all packages live inside the 'src' directory
+where = ["src"]

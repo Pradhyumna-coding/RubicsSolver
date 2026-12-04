@@ -1,6 +1,10 @@
 from abc import ABC, abstractmethod 
 
 class Puzzle(ABC):
+    """
+    Abstract Class for puzzles        
+    """
+
     @property
     @abstractmethod
     def name(self) -> str:
@@ -18,8 +22,19 @@ class Puzzle(ABC):
     def is_solved(self) -> bool:
         pass
 
+    @classmethod
     @abstractmethod
-    def from_facelets(self, facelet_array):
+    def from_facelets(cls, facelet_array):
+        """New class object from facelet array given
+        
+        Attributes:
+            facelet_array : list of Color
+        """
+        pass
+
+    @abstractmethod
+    def to_facelets(self) -> list:
+        """Facelet List of Color"""
         pass
 
 
